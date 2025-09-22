@@ -1,0 +1,26 @@
+
+Side-Channel Key Recovery Report
+================================
+
+Methodology:
+- Profiling device (B) used to train neural network with known keys.
+- Labels generated as Hamming Weight of AES_SBOX(P⊕K) -> 9 classes.
+- Model: MLP with 2 hidden layers (128 neurons each, ReLU activation).
+- Output: softmax over 9 classes.
+- Training: categorical cross-entropy loss, Adam optimizer, 20 epochs, batch size 256.
+- Attack: Device A traces (Na=25) used with log-likelihood aggregation to rank candidate keys.
+
+Model Architecture Summary:
+None
+
+Top 10 Key Guesses (Most Likely First Byte):
+1: Key = 250
+2: Key = 100
+3: Key = 96
+4: Key = 213
+5: Key = 48
+6: Key = 220
+7: Key = 156
+8: Key = 186
+9: Key = 17
+10: Key = 248
